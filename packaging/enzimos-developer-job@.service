@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+[Unit]
+Description=enzimOS developer tools transaction
+After=dbus.service
+Requires=dbus.service
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/enzimos-developer/enzimos-developer-worker %i
+User=root
+Group=root
+UMask=0077
+KillMode=control-group
+Nice=12
+IOSchedulingClass=idle
+CPUWeight=20
+IOWeight=10
+MemoryMax=768M
+TasksMax=128
+LimitCORE=0
+# Above the 1200 s pacman deadline plus its 30 s SIGTERM grace (src/system.rs).
+TimeoutStartSec=25min
+TimeoutStopSec=45s
+Restart=no
