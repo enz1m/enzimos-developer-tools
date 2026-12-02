@@ -24,7 +24,7 @@ preserved tools, dependency/download counts and data-preservation properties.
 ### Disk use (read-only)
 
 The installation plan carries `download_bytes` (sum of the manifest `bytes` of
-`transaction_packages`) and, additively:
+`transaction_packages`) and two installed-size fields.
 
 - `installed_bytes`: the exact total of each transaction package's `.PKGINFO`
   `size`, or `null`.
@@ -37,9 +37,8 @@ The installation plan carries `download_bytes` (sum of the manifest `bytes` of
   decimal `size`. Otherwise `installed_bytes` is `null`. It is never estimated.
   An empty transaction reports `0`/`true`.
 
-Both fields are covered by `plan_sha256`, so a cache that is completed, emptied
-or changed between Review and Start makes Start refuse `review-stale`; review
-again. The extension manifest format is unchanged.
+Both fields are covered by `plan_sha256`. If a cache change alters the plan
+between Review and Start, Start refuses with `review-stale`.
 
 Every review reply (Review, ReviewDownload, ReviewRemoval) also has a top-level
 `disk` object beside `plan`, outside `plan_sha256`:

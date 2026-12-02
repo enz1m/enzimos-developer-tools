@@ -520,7 +520,6 @@ pub(crate) mod tests {
         );
         let names = ["cmake".to_owned(), "git".to_owned()];
         assert_eq!(installed_size(&m, &cache, owner, &names).unwrap(), 1234);
-        // Absent, tampered, unexpected metadata, ambiguous size: never estimated.
         assert_eq!(
             installed_size(&m, &cache, owner, &["ninja".to_owned()])
                 .unwrap_err()

@@ -199,8 +199,7 @@ impl Service {
         let request = dispatch::decode(body, &["profiles"])?;
         let profiles = json!(planner::selected_profiles(&request["profiles"])?);
         let uid = peer.uid;
-        // Free space is advisory and beside the plan: Start re-derives and
-        // compares only the plan review, never this disk block.
+        // Exclude advisory disk space from the approval digest because it can change at any time.
         let result = blocking(&self.developer, move |d| {
             let mut review = d.review(&profiles, uid, operation)?;
             review["disk"] = d.disk();
@@ -518,7 +517,7 @@ pub async fn serve() -> Result<()> {
             .then(|| activity.last.lock().unwrap().elapsed());
         let wait = match idle {
             Some(idle) if idle >= IDLE => return Ok(()),
-            // A restarted logind/polkit is never trusted again; let activation restart us.
+            // Exit on authority replacement so activation establishes a fresh authority binding.
             Some(_) if authority.stale() => return Ok(()),
             Some(idle) => IDLE - idle,
             None => IDLE,

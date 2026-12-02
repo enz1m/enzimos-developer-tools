@@ -467,7 +467,6 @@ mod tests {
         let names = strings(&review["plan"]["transaction_packages"]);
         assert!(names.len() > 1);
         let mut manifest = developer.manifest().unwrap().unwrap();
-        // Rebind the manifest to real archives, then fill its cache directory.
         let staging = developer.state.join("staging");
         fs::create_dir_all(&staging).unwrap();
         for (i, name) in names.iter().enumerate() {

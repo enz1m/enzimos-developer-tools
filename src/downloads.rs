@@ -111,8 +111,7 @@ pub async fn execute<S: System>(
     let manifest = developer
         .manifest()?
         .ok_or_else(|| refused("extension-not-installed"))?;
-    // One downloader owns the whole cache: a second one is busy, and nothing
-    // else writes it, so other manifests' caches and old partials are stale.
+    // Exclusive download ownership makes it safe to remove stale caches and partials.
     let root = storage::ensure_directory(&cache_root(&developer.state), developer.owner)?;
     let _lock = storage::locked(&root, developer.owner)?;
     let directory = cache_path(&developer.state, &manifest);

@@ -14,13 +14,9 @@ cannot supply package names, URLs, shell commands, service names or another UID.
 Interrupted package transactions are uncertain and require inspection, never
 automatic replay. Cancellation is allowed before package commit begins.
 
-The OS currently installs a frozen signed package cohort, while its ordinary
-mirror configuration points to rolling Arch repositories. Optional developer
-setup must not blindly synchronize those mirrors and install newer dependencies
-into that base. Developer extension bundles are therefore tied to a reviewed OS
-cohort and signed package closure. An incompatible base requires an OS update.
-Local demo bundles exercise the same admission rules as hosted release bundles.
-Hosting/production signing is a separate release operation.
+Developer extension bundles bind to a reviewed OS cohort and signed package
+closure, independent of the rolling Arch mirror configuration. An incompatible
+base requires an OS update.
 
 ## Per-user setup
 
@@ -51,11 +47,9 @@ subordinate IDs are not revoked while their container files remain in use.
 
 ## Desktop integration
 
-The Files producer has implemented bounded repository/branch/worktree metadata without executing Git helpers. Explicit project commands use a separate
-user-selected GIO handler; project trust never implicitly permits runtime tasks. Filesystem events debounce refreshes; navigation cancels old queries.
-The requested background-app integration exposes verified unit identity, reason,
-active work and stop consequences. These frontend contracts require separate
-installed integration checks.
+Files reads bounded repository, branch and worktree metadata without Git helpers.
+Explicit project commands use a separate user-selected GIO handler. Filesystem
+events debounce refreshes, and navigation cancels obsolete queries.
 
 ## Sources
 

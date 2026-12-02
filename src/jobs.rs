@@ -398,7 +398,7 @@ impl JobStore {
                 continue;
             };
             let leaf = CString::new(name.as_bytes()).map_err(|_| refused("job-record-invalid"))?;
-            // Only the inode whose record was examined (or just settled here) may be unlinked.
+            // Recheck identity before unlinking, since the path may now name another job.
             let (Some(mut examined), Ok(Some(record))) = (observe(&leaf), self.find(&id, None))
             else {
                 continue;
