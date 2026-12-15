@@ -1,8 +1,8 @@
 # Developer setup API
 
-System bus name/interface `org.enzimos.Developer1`, object
-`/org/enzimos/Developer1`. Every successful reply is one JSON string. Refusals use
-`org.enzimos.Developer1.Refused` with a stable short code; a transport failure
+System bus name/interface `dev.enzim.Developer1`, object
+`/dev/enzim/Developer1`. Every successful reply is one JSON string. Refusals use
+`dev.enzim.Developer1.Refused` with a stable short code; a transport failure
 means the outcome may be unknown. There is no fire-and-forget mutation method.
 
 | Method | Input | Result |
@@ -81,8 +81,8 @@ response on a shared long-lived Settings connection to trigger work. Explicit
 Cancel is also supported. Status/Cancel take `{schema:1,job:"32hex"}`. A different
 account cannot inspect or cancel a job.
 
-The polkit actions are `org.enzimos.developer.install` and
-`org.enzimos.developer.remove`; both require fresh administrator authentication
+The polkit actions are `dev.enzim.developer.install` and
+`dev.enzim.developer.remove`; both require fresh administrator authentication
 for an active session. Noninteractive calls may be denied. No root account,
 user-supplied executable or package URL/path becomes an authorization subject.
 
@@ -110,7 +110,7 @@ mutations do not race update/recovery/storage operations.
 
 Schema2 descriptors bind official frozen archive URLs, package/signature sizes and
 hashes. ReviewDownload and Download use the same request shape and live caller
-checks, with the separate org.enzimos.developer.download polkit action. Status
+checks, with the separate dev.enzim.developer.download polkit action. Status
 reports a downloading state and byte progress. Closing the transaction connection
 or Cancel stops cache acquisition. Partial files are removed, verified files stay
 for retries; caches for other extension manifests are removed when a download starts. Downloading does not hold the OS mutation lock or change packages.

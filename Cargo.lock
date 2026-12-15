@@ -242,8 +242,8 @@ dependencies = [
 
 [[package]]
 name = "enzimos-platform"
-version = "0.2.0"
-source = "git+https://github.com/enz1m/enzimos-packages.git?rev=bfbc46409befb5bbd67e766a1175f6b0a94774d7#bfbc46409befb5bbd67e766a1175f6b0a94774d7"
+version = "0.2.1"
+source = "git+https://github.com/enz1m/enzimos-packages.git?rev=140d1fddc43b83fd303e725aa96146445d6001b3#140d1fddc43b83fd303e725aa96146445d6001b3"
 dependencies = [
  "libc",
  "serde",
@@ -253,8 +253,8 @@ dependencies = [
 
 [[package]]
 name = "enzimos-policy"
-version = "0.2.0"
-source = "git+https://github.com/enz1m/enzimos-packages.git?rev=bfbc46409befb5bbd67e766a1175f6b0a94774d7#bfbc46409befb5bbd67e766a1175f6b0a94774d7"
+version = "0.2.1"
+source = "git+https://github.com/enz1m/enzimos-packages.git?rev=140d1fddc43b83fd303e725aa96146445d6001b3#140d1fddc43b83fd303e725aa96146445d6001b3"
 dependencies = [
  "chrono",
  "enzimos-platform",
@@ -263,16 +263,21 @@ dependencies = [
  "openssl",
  "rusqlite",
  "serde_json",
+ "sha2",
  "tar",
+ "tempfile",
+ "tokio",
  "unicode-general-category",
+ "url",
+ "zbus",
  "zeroize",
  "zstd",
 ]
 
 [[package]]
 name = "enzimos-system-backend"
-version = "0.2.0"
-source = "git+https://github.com/enz1m/enzimos-packages.git?rev=bfbc46409befb5bbd67e766a1175f6b0a94774d7#bfbc46409befb5bbd67e766a1175f6b0a94774d7"
+version = "0.2.1"
+source = "git+https://github.com/enz1m/enzimos-packages.git?rev=140d1fddc43b83fd303e725aa96146445d6001b3#140d1fddc43b83fd303e725aa96146445d6001b3"
 dependencies = [
  "enzimos-platform",
  "futures-util",
@@ -297,7 +302,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -978,7 +983,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1103,7 +1108,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1349,7 +1354,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

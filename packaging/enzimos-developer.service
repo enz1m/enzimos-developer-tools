@@ -5,7 +5,7 @@ After=dbus.service polkit.service
 Requires=dbus.service polkit.service
 [Service]
 Type=dbus
-BusName=org.enzimos.Developer1
+BusName=dev.enzim.Developer1
 ExecStart=/usr/lib/enzimos-developer/enzimos-developer-service
 User=root
 Group=root

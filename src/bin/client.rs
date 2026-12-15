@@ -6,8 +6,8 @@ use std::{
     time::{Duration, Instant},
 };
 
-const NAME: &str = "org.enzimos.Developer1";
-const PATH: &str = "/org/enzimos/Developer1";
+const NAME: &str = "dev.enzim.Developer1";
+const PATH: &str = "/dev/enzim/Developer1";
 const PROFILES: [&str; 4] = ["build", "runtimes", "containers", "virtualization"];
 const USAGE: &str = "usage: enzimos-developer capabilities | query | status JOB | cancel JOB
        enzimos-developer review|review-download|review-removal PROFILE...

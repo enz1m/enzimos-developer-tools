@@ -2,21 +2,21 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>enzimOS</vendor>
-  <action id="org.enzimos.developer.download">
+  <action id="dev.enzim.developer.download">
     <description>Download optional developer tools</description>
     <description xml:lang="es">Descargar herramientas de desarrollo opcionales</description>
     <message>Administrator authentication is required to cache verified developer tools. They will not be installed automatically.</message>
     <message xml:lang="es">Se requiere autenticación de administrador para guardar herramientas de desarrollo verificadas. No se instalarán automáticamente.</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
   </action>
-  <action id="org.enzimos.developer.install">
+  <action id="dev.enzim.developer.install">
     <description>Install optional developer tools</description>
     <description xml:lang="es">Instalar herramientas de desarrollo opcionales</description>
     <message>Administrator authentication is required to install developer tools.</message>
     <message xml:lang="es">Se requiere autenticación de administrador para instalar herramientas de desarrollo.</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
   </action>
-  <action id="org.enzimos.developer.remove">
+  <action id="dev.enzim.developer.remove">
     <description>Remove optional developer tools</description>
     <description xml:lang="es">Eliminar herramientas de desarrollo opcionales</description>
     <message>Administrator authentication is required to remove developer tools. Personal projects and tool data will be kept.</message>

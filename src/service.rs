@@ -29,13 +29,13 @@ use zbus::{
     zvariant::{OwnedObjectPath, OwnedValue},
 };
 
-pub const NAME: &str = "org.enzimos.Developer1";
-pub const PATH: &str = "/org/enzimos/Developer1";
+pub const NAME: &str = "dev.enzim.Developer1";
+pub const PATH: &str = "/dev/enzim/Developer1";
 const SYSTEM_BUS: &str = "/run/dbus/system_bus_socket";
 const IDLE: Duration = Duration::from_secs(60);
 
 #[derive(Debug, zbus::DBusError)]
-#[zbus(prefix = "org.enzimos.Developer1")]
+#[zbus(prefix = "dev.enzim.Developer1")]
 pub enum Refusal {
     #[zbus(error)]
     ZBus(zbus::Error),
@@ -252,9 +252,9 @@ impl Service {
         }
         expired()?;
         let action = match operation {
-            "install" => "org.enzimos.developer.install",
-            "remove" => "org.enzimos.developer.remove",
-            _ => "org.enzimos.developer.download",
+            "install" => "dev.enzim.developer.install",
+            "remove" => "dev.enzim.developer.remove",
+            _ => "dev.enzim.developer.download",
         };
         let grant = self
             .authority
@@ -401,7 +401,7 @@ pub fn capabilities() -> Value {
         "package_removal": true, "user_data_cleanup": false, "starts_network_services": false, "enables_linger": false})
 }
 
-#[zbus::interface(name = "org.enzimos.Developer1")]
+#[zbus::interface(name = "dev.enzim.Developer1")]
 impl Service {
     async fn get_capabilities(
         &self,
