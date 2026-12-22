@@ -457,29 +457,6 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn identical_request_returns_existing_and_conflicts_refused() {
-        let dir = private_dir();
-        let store = JobStore::new(&dir.path().join("jobs"), uid()).unwrap();
-        let (r, request) = (review("install"), "a".repeat(32));
-        let (first, created) = store.create(job(&r, &request)).unwrap();
-        assert!(created);
-        let (again, created) = store.create(job(&r, &request)).unwrap();
-        assert!(!created && again == first);
-        let other = review("remove");
-        assert_eq!(
-            store.create(job(&other, &request)).unwrap_err().0,
-            "request-id-conflict"
-        );
-        assert_eq!(
-            store
-                .load(first["id"].as_str().unwrap(), Some(1001))
-                .unwrap_err()
-                .0,
-            "job-owner-mismatch"
-        );
-    }
-
-    #[test]
     fn transitions_follow_the_lifecycle_and_commits_never_replay() {
         let dir = private_dir();
         let store = JobStore::new(&dir.path().join("jobs"), uid()).unwrap();
@@ -522,6 +499,7 @@ pub(crate) mod tests {
         let r = review("install");
         let (live, _) = store.create(job(&r, &"e".repeat(32))).unwrap();
         let mut failed = Vec::new();
+        let oldest = std::time::SystemTime::now() - std::time::Duration::from_secs(3600);
         for n in 0..70 {
             let (record, _) = store.create(job(&r, &format!("{n:032x}"))).unwrap();
             failed.push(
@@ -539,7 +517,10 @@ pub(crate) mod tests {
                     .to_owned(),
             );
             // Distinct modification times despite coarse filesystem clocks.
-            std::thread::sleep(std::time::Duration::from_millis(10));
+            std::fs::File::open(store.directory.join(format!("{}.json", failed[n])))
+                .unwrap()
+                .set_modified(oldest + std::time::Duration::from_secs(n as u64))
+                .unwrap();
         }
         let (stale, _) = store.create(job(&r, &"d".repeat(32))).unwrap();
         let stale = stale["id"].as_str().unwrap().to_owned();

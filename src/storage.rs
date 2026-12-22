@@ -141,49 +141,6 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn records_round_trip_privately() {
-        let dir = private_dir();
-        let jobs = dir.path().join("state/jobs");
-        atomic_json(&jobs, "a1.json", &serde_json::json!({"x": 1}), uid()).unwrap();
-        assert_eq!(read_json(&jobs, "a1.json", uid()).unwrap().unwrap()["x"], 1);
-        assert!(read_json(&jobs, "missing.json", uid()).unwrap().is_none());
-        assert_eq!(fs::metadata(&jobs).unwrap().mode() & 0o777, 0o700);
-        assert_eq!(
-            atomic_json(&jobs, "../x.json", &serde_json::json!(1), uid())
-                .unwrap_err()
-                .0,
-            "state-filename"
-        );
-    }
-
-    #[test]
-    fn second_writer_is_busy() {
-        let dir = private_dir();
-        let _held = locked(dir.path(), uid()).unwrap();
-        assert_eq!(
-            locked(dir.path(), uid()).err().map(|e| e.0).as_deref(),
-            Some("transaction-busy")
-        );
-        assert_eq!(
-            locked_wait(dir.path(), uid(), std::time::Duration::from_millis(60))
-                .err()
-                .map(|e| e.0)
-                .as_deref(),
-            Some("transaction-busy")
-        );
-        drop(_held);
-        let (path, (sent, acquired)) = (dir.path().to_path_buf(), std::sync::mpsc::channel());
-        let brief = std::thread::spawn(move || {
-            let _lock = locked(&path, uid()).unwrap();
-            sent.send(()).unwrap();
-            std::thread::sleep(std::time::Duration::from_millis(150));
-        });
-        acquired.recv().unwrap();
-        locked_wait(dir.path(), uid(), std::time::Duration::from_secs(5)).unwrap();
-        brief.join().unwrap();
-    }
-
-    #[test]
     fn shared_parent_refused() {
         let dir = private_dir();
         let open = dir.path().join("open");

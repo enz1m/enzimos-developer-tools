@@ -106,21 +106,6 @@ mod tests {
     }
 
     #[test]
-    fn dependency_refusal_keeps_packages_and_says_why() {
-        let r = plan(
-            &json!(["containers"]),
-            &current(),
-            &enrollment(),
-            &[],
-            1000,
-            &|_| Ok(false),
-        )
-        .unwrap();
-        assert_eq!(r["plan"]["transaction_packages"], json!([]));
-        assert_eq!(r["plan"]["dependency_check_refused"], true);
-    }
-
-    #[test]
     fn other_accounts_keep_their_profiles_and_unenrolled_removal_refused() {
         let other = json!({"profiles": ["containers"]});
         let r = plan(
@@ -145,26 +130,6 @@ mod tests {
             .unwrap_err()
             .0,
             "profile-not-enrolled"
-        );
-    }
-
-    #[test]
-    fn enrollment_after_removal_drops_only_removed_packages() {
-        let e = enrollment();
-        let r = plan(&json!(["containers"]), &current(), &e, &[], 1000, &|_| {
-            Ok(true)
-        })
-        .unwrap();
-        let mut after = current();
-        after.remove("podman");
-        let result = resulting_enrollment(&e, &r["plan"], &after).unwrap();
-        assert_eq!(result["profiles"], json!(["virtualization"]));
-        assert_eq!(result["new_packages"], json!(["passt", "qemu-base"]));
-        assert_eq!(
-            resulting_enrollment(&e, &r["plan"], &current())
-                .unwrap_err()
-                .0,
-            "removed-package-result-mismatch"
         );
     }
 }

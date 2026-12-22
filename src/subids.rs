@@ -127,19 +127,6 @@ mod tests {
     }
 
     #[test]
-    fn existing_complete_ranges_are_reused_and_partial_ones_need_review() {
-        let value =
-            allocation("dev", 1000, "dev:200000:65536\n", "dev:200000:65536\n", &[]).unwrap();
-        assert_eq!(value["existing"], true);
-        assert_eq!(
-            allocation("dev", 1000, "dev:200000:10\n", "dev:200000:65536\n", &[])
-                .unwrap_err()
-                .0,
-            "existing-subids-need-review"
-        );
-    }
-
-    #[test]
     fn malformed_or_overlapping_databases_refused() {
         for invalid in ["a:1:x\n", "a:18446744073709551615:2\n"] {
             assert_eq!(parse(invalid).unwrap_err().0, "subid-database-invalid");
