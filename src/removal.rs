@@ -48,8 +48,7 @@ pub fn plan(
         current,
         &keep,
     );
-    let accepted = candidates.is_empty() || removable(&candidates)?;
-    let chosen = if accepted { candidates.clone() } else { vec![] };
+    let chosen = largest_removable(&candidates, removable)?;
     let preserved = owned
         .iter()
         .filter(|p| !chosen.contains(p))
@@ -59,9 +58,36 @@ pub fn plan(
         "schema": 1, "operation": "remove", "uid": uid, "profiles": groups,
         "retained_profiles": retained, "transaction_packages": chosen, "preserved_owned_packages": preserved,
         "package_state_sha256": digest(&json!(current)), "enrollment_sha256": digest(enrollment),
-        "other_enrollments_sha256": digest(&json!(others)), "dependency_check_refused": !candidates.is_empty() && !accepted,
+        "other_enrollments_sha256": digest(&json!(others)), "dependency_check_refused": !candidates.is_empty() && chosen.is_empty(),
         "removes_user_data": false, "removes_subordinate_ids": false, "removes_package_dependencies": false, "stops_running_work": false,
     })))
+}
+
+/// The candidates that can go together. One that a kept package needs stays.
+fn largest_removable(
+    candidates: &[String],
+    removable: &dyn Fn(&[String]) -> Result<bool>,
+) -> Result<Vec<String>> {
+    if candidates.is_empty() || removable(candidates)? {
+        return Ok(candidates.to_vec());
+    }
+    let mut chosen = Vec::new();
+    loop {
+        let before = chosen.len();
+        for name in candidates {
+            if chosen.contains(name) {
+                continue;
+            }
+            chosen.push(name.clone());
+            if !removable(&chosen)? {
+                chosen.pop();
+            }
+        }
+        if chosen.len() == before {
+            chosen.sort();
+            return Ok(chosen);
+        }
+    }
 }
 
 pub fn resulting_enrollment(
@@ -103,6 +129,24 @@ mod tests {
             .iter()
             .map(|(a, b)| (a.to_string(), b.to_string()))
             .collect()
+    }
+
+    #[test]
+    fn a_tool_that_something_kept_needs_does_not_hold_back_the_others() {
+        let r = plan(
+            &json!(["containers", "virtualization"]),
+            &current(),
+            &enrollment(),
+            &[],
+            1000,
+            &|names| Ok(!names.contains(&"qemu-base".to_owned())),
+        )
+        .unwrap();
+        assert_eq!(
+            r["plan"]["transaction_packages"],
+            json!(["passt", "podman"])
+        );
+        assert_eq!(r["plan"]["preserved_owned_packages"], json!(["qemu-base"]));
     }
 
     #[test]

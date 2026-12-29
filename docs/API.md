@@ -96,8 +96,8 @@ records.
 
 Removal keeps pre-existing packages, upgraded tools, tools required by another
 retained profile/account, package dependencies, subordinate IDs and all personal
-files. A dependency refusal keeps the packages and reports that reason in the
-review. It does not silently recurse through package dependencies. Running
+files. A package that a kept one still needs stays, and the review lists it; it does
+not silently recurse through package dependencies. Running
 containers/VMs are not stopped; the user should stop them before removing their
 tools. No user-data cleanup API is exposed.
 
