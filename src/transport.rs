@@ -81,6 +81,8 @@ pub async fn fetch(job: Fetch<'_>, tick: &mut dyn FnMut(u64) -> Result<()>) -> R
             .mode(0o600)
             .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
             .open(&temporary)?;
+        // reqwest takes the process default; later calls find it already set.
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let client = reqwest::Client::builder()
             .no_proxy()
             .redirect(reqwest::redirect::Policy::none())
