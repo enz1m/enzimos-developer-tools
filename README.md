@@ -63,6 +63,10 @@ The crate builds the two CLIs, the on-demand system D-Bus service
 Use a disposable enzimOS guest to check installed authorization and package
 transactions. [Architecture](docs/ARCHITECTURE.md)
 
+## Community
+
+Questions, ideas or something to show? Join the [enzimOS forum](https://forum.enzim.dev).
+
 ## License
 
 [MIT](LICENSE)
